@@ -1,0 +1,12 @@
+[project]
+name = "nib"
+version = "0.0.1"
+description = "Small local model that writes Conventional Commit messages"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
