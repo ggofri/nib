@@ -5,6 +5,12 @@ description = "Small local model that writes Conventional Commit messages"
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+run = ["llama-cpp-python>=0.3"]
+
+[project.scripts]
+nib = "nib.cli:main"
+
 [dependency-groups]
 dev = ["pytest"]
 
