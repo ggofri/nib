@@ -26,7 +26,7 @@ def test_rename_delete_binary():
 def test_budget_truncates():
     big = f("src/a.ts", "@@ -1 +1 @@\n" + "\n".join(f"+line {i}" for i in range(5000)))
     out, _ = compress(big + f("src/b.ts"), budget_tokens=500)
-    assert len(out) < 500 * 4 + 400 and "[truncated]" in out and "src/b.ts" in out
+    assert len(out) < 500 * 3 + 100 and "[truncated]" in out and "src/b.ts" in out
 
 
 def test_empty():
