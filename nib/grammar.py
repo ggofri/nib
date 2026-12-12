@@ -7,5 +7,6 @@ HEADER_GBNF = (
     'scope ::= "(" [a-z0-9]+ ("-" [a-z0-9]+)* ")"\n'
     'bang ::= "!"\n'
     'first ::= [a-z0-9]\n'
-    'rest ::= [ -~]{0,50}\n'  # printable ASCII; keeps the header under 72 chars
+    # printable ASCII, max 49 chars after the first, last one neither space nor "." (no trailing period)
+    'rest ::= ([ -~]{0,48} [!-\\-/-~])?\n'
 )
