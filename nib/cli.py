@@ -10,10 +10,10 @@ from pathlib import Path
 
 from nib.compress import compress
 from nib.grammar import HEADER_GBNF
-from nib.prompt import SYSTEM, make_prompt
+from nib.prompt import HISTORY_N, SYSTEM, make_prompt
 
 
-def generate(diff: str, model: str) -> str:
+def generate(diff: str, model: str, history: list[str] = ()) -> str:
     from llama_cpp import Llama, LlamaGrammar  # optional dependency: uv sync --extra run
 
     # 10 threads beat 12 and 8 on a 2P+8E laptop CPU; prompt tokens are the latency
@@ -22,7 +22,7 @@ def generate(diff: str, model: str) -> str:
     if not text:
         sys.exit("nib: nothing to describe (only lockfiles/generated files staged?)")
     out = llm.create_chat_completion(
-        messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": make_prompt(text)}],
+        messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": make_prompt(text, history)}],
         max_tokens=48, temperature=0, grammar=LlamaGrammar.from_string(HEADER_GBNF),
     )
     return out["choices"][0]["message"]["content"].strip().split("\n")[0]
@@ -36,7 +36,9 @@ def main() -> None:
     diff = subprocess.run(["git", "diff", "--staged", "-U0"], capture_output=True, text=True, check=True).stdout
     if not diff:
         sys.exit("nib: nothing staged")
-    msg = generate(diff, a.model)
+    # fails harmlessly (empty) in a repo with no commits yet
+    log = subprocess.run(["git", "log", f"-{HISTORY_N}", "--no-merges", "--format=%s"], capture_output=True, text=True)
+    msg = generate(diff, a.model, log.stdout.splitlines()[::-1])
     print(msg)
     if a.commit:
         subprocess.run(["git", "commit", "-e", "-m", msg], check=True)
