@@ -26,7 +26,7 @@ def parse(diff: str):
     """Split a git diff into (summaries, bodies, paths); bodies are (path, added, removed, changed lines)."""
     summaries, bodies, paths = [], [], []
     for a, b, chunk in _files(diff):
-        if IGNORE.search(b) or IGNORE.search(a) or "Binary files" in chunk or "GIT binary patch" in chunk:
+        if IGNORE.search(b) or IGNORE.search(a) or re.search(r"^(Binary files |GIT binary patch)", chunk, re.M):
             continue
         if re.search(r"^similarity index 100%", chunk, re.M):
             summaries.append(f"renamed: {a} -> {b}")

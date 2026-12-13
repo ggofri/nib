@@ -44,3 +44,8 @@ def test_summaries_are_capped():
     d = "".join(f"diff --git a/o{i} b/n{i}\nsimilarity index 100%\nrename from o{i}\nrename to n{i}\n" for i in range(200))
     out, _ = compress(d, budget_tokens=40, count=words)
     assert "more renamed/deleted" in out and words(out) < 60
+
+
+def test_code_mentioning_binary_markers_is_kept():
+    out, paths = compress(f("a.py", '@@ -0,0 +1 @@\n+if "Binary files" in chunk or "GIT binary patch" in chunk:'))
+    assert paths == ["a.py"] and out
