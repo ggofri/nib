@@ -20,12 +20,14 @@ BOT = re.compile(r"\[bot\]|dependabot|renovate|changeset-bot|vercel-release-bot|
 RELEASE = re.compile(r"^(v?\d+\.\d+\.\d+|release\b|version packages|merge\b|revert \"|.*-canary\.\d+)", re.I)
 MAX_RAW_DIFF = 300_000  # chars; bigger diffs are generated/vendored noise
 TEST_FRACTION = 0.10
+STORE_TOKENS = 1500  # stored diffs stay long; the dataset builder trims them to the training budget
+MAX_COMMITS = 15_000  # newest ones; the per-repo training cap is far lower
 
 
 def commits(git_dir: str):
     """Stream (sha, date, author, email, message, raw_diff) without loading the whole log."""
     p = subprocess.Popen(
-        ["git", "-C", git_dir, "log", "--no-merges", "-p", "--format=%x00%H%x01%aI%x01%an%x01%ae%x01%B%x01"],
+        ["git", "-C", git_dir, "log", "--no-merges", "-p", f"--max-count={MAX_COMMITS}", "--format=%x00%H%x01%aI%x01%an%x01%ae%x01%B%x01"],
         stdout=subprocess.PIPE,
     )
     buf = ""
@@ -49,7 +51,7 @@ def mine_repo(git_dir: str, repo: str, license: str) -> list[dict]:
         msg = msg.strip()
         if BOT.search(name + email) or RELEASE.match(msg) or not diff.strip() or len(diff) > MAX_RAW_DIFF:
             continue
-        small, paths = compress(diff)
+        small, paths = compress(diff, STORE_TOKENS)
         h = hashlib.sha1(small.encode()).hexdigest()
         if not small or h in seen:
             continue
