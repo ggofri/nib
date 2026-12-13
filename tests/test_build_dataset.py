@@ -4,7 +4,7 @@ from scripts.build_dataset import build
 
 
 def row(repo, sha, h, split="train", conv=True, msg="Fix: a (#1)"):
-    return {"repo": repo, "license": "MIT", "sha": sha, "diff": "d", "diff_hash": h,
+    return {"repo": repo, "license": "MIT", "sha": sha, "diff": "--- a.py (+1 -0)\n+x = 1", "diff_hash": h,
             "split": split, "conventional": conv, "message": msg}
 
 
@@ -17,6 +17,23 @@ def test_build(tmp_path):
         row("a", "5", "h5", split="test"), row("a", "6", "h1", split="test"),  # h1 leaks from train
     ]))
     (d / "b.jsonl").write_text(json.dumps(row("b", "7", "h2")) + "\n")  # cross-repo duplicate
-    assert build(str(d), str(tmp_path / "o"), cap=2, test_n=10) == (2, 1)
+    assert build(str(d), str(tmp_path / "o"), cap=2, test_n=10) == {"train": 2, "test": 1, "unseen": 0}
     t = [json.loads(l) for l in (tmp_path / "o" / "train.jsonl").open()]
     assert all(r["completion"] == "fix: a" for r in t)
+
+
+def test_history_unseen_and_balance(tmp_path):
+    d = tmp_path / "d"
+    d.mkdir()
+    rows = [row("a", str(i), f"h{i}", msg="fix: f") for i in range(40)]
+    rows += [row("a", "x1", "hx", msg="perf: p"), row("a", "x2", "hy", split="test", msg="feat: t")]
+    for i, r in enumerate(rows):
+        r["date"] = f"2026-01-01T00:{i:02}"
+    (d / "a.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    (d / "n.jsonl").write_text(json.dumps(row("new/repo", "n", "hn")) + "\n")
+    sizes = build(str(d), str(tmp_path / "o"), train_n=10, unseen=("new/repo",))
+    assert sizes["unseen"] == 1
+    train = [json.loads(l) for l in (tmp_path / "o" / "train.jsonl").open()]
+    assert "perf: p" in [r["completion"] for r in train] and len(train) <= 11  # the rare type survives
+    test = json.loads((tmp_path / "o" / "test.jsonl").read_text())
+    assert test["prompt"].startswith("Recent commits:\nfix: f\n") and "perf: p\nDiff:\n--- a.py" in test["prompt"]
