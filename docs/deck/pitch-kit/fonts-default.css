@@ -1,3 +1,0 @@
-/* Fonts for the DEFAULT look (Newsreader, Geist, JetBrains Mono). Link it after tokens.css only when no style file overrides the families;
- * a style file @imports its own fonts, and linking this too costs an unneeded request. */
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');

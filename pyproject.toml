@@ -9,6 +9,7 @@ dependencies = []
 
 [project.urls]
 Repository = "https://github.com/ggofri/nib"
+Homepage = "https://ggofri.com/nib"
 
 [project.optional-dependencies]
 run = ["llama-cpp-python>=0.3"]

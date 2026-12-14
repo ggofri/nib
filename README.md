@@ -6,6 +6,8 @@ nib is a 0.5B model that writes a [Conventional Commits](https://www.conventiona
 
 ![Monthly cost: Sonnet about $10, Haiku $0.50 to $1.40, nib zero API cost plus upkeep](docs/img/cost.svg)
 
+**[Read the case, with videos, at ggofri.com/nib](https://ggofri.com/nib).**
+
 ## The story
 
 1. **The problem.** My commit messages were written by Sonnet: about $10 a month for 1,033 commits across 20 repositories.
@@ -84,7 +86,7 @@ Measured at $0.0005 to $0.0014 per commit.
 
 ## Read more
 
-- [The case as a page](docs/index.html) and as [slides](docs/deck/index.html) (open them in a browser).
+- [The case as a page](https://ggofri.com/nib), with two short videos, and as [slides](https://ggofri.com/nib/deck/index.html).
 
 ## Licenses
 
