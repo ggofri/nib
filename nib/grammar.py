@@ -1,4 +1,4 @@
-"""GBNF grammar forcing a valid Conventional Commit header line (SPEC.md §3.3)."""
+"""GBNF grammar forcing a valid Conventional Commit header line."""
 from nib.validate import TYPES
 
 HEADER_GBNF = (
@@ -7,6 +7,7 @@ HEADER_GBNF = (
     'scope ::= "(" [a-z0-9]+ ("-" [a-z0-9]+)* ")"\n'
     'bang ::= "!"\n'
     'first ::= [a-z0-9]\n'
-    # printable ASCII, max 49 chars after the first, last one neither space nor "." (no trailing period)
-    'rest ::= ([ -~]{0,48} [!-\\-/-~])?\n'
+    # printable ASCII, last one neither space nor "." (no trailing period). The cap only stops runaways:
+    # shortcut: it does not count the prefix, so a header can pass 72 chars; validate() flags it
+    'rest ::= ([ -~]{0,70} [!-\\-/-~])?\n'
 )
