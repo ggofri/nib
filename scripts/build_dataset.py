@@ -1,4 +1,4 @@
-"""Merge mined JSONL into train/test/unseen files (SPEC.md §4.2).
+"""Merge mined JSONL into train/test/unseen files.
 
 usage: uv run --with tokenizers --with huggingface_hub python scripts/build_dataset.py DATA_DIR OUT_DIR [PIN.jsonl]
 Keeps conventional commits only (label = normalized header), trims diffs to the token budget, adds the repo's
@@ -8,6 +8,7 @@ unseen.jsonl holds whole repos never trained on, to measure generalization.
 import hashlib
 import json
 import math
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -19,6 +20,13 @@ from nib.validate import HEADER, normalize  # noqa: E402
 
 UNSEEN = ("honojs/hono", "biomejs/biome", "PostHog/posthog", "ast-grep/ast-grep", "goreleaser/goreleaser")
 NO_HISTORY = 10  # 1 in N rows gets no history, so a fresh repo still works
+NOISE = re.compile(r"#\d|\b[A-Z]{2,}-\d{2,}|\bv?\d+\.\d+\.\d+|\brelease\b")
+
+
+def _vague(label: str) -> bool:
+    """Labels not worth imitating: one or two words, ticket/PR references, version releases."""
+    subject = label.split(": ", 1)[-1]
+    return len(subject.split()) < 3 or bool(NOISE.search(subject))
 
 
 def _rank(r) -> str:  # deterministic sample: order by sha hash, so reruns give the same dataset
@@ -64,7 +72,7 @@ def build(data_dir: str, out_dir: str, cap: int = 6000, test_n: int = 1000, trai
             r.update(history=history, label=label, type=m.group(1))
             rows["unseen" if r["repo"] in unseen else r["split"]][r["repo"]].append(r)
 
-    train = [r for rs in rows["train"].values() for r in sorted(rs, key=_rank)[:cap]]
+    train = [r for rs in rows["train"].values() for r in [r for r in sorted(rs, key=_rank) if not _vague(r["label"])][:cap]]
     train = _balance([r for r in train if r["sha"] not in set(pinned)], train_n)
     train_hashes = {r["diff_hash"] for r in train}
     test_pool = [r for rs in rows["test"].values() for r in rs if r["diff_hash"] not in train_hashes]
