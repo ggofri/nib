@@ -1,4 +1,4 @@
-"""Strict Conventional Commits validator (SPEC.md §2) and rule-based normalizer."""
+"""Strict Conventional Commits validator and rule-based normalizer."""
 import re
 
 TYPES = "feat fix docs style refactor perf test build ci chore revert".split()

@@ -1,4 +1,4 @@
-"""Diff compressor (SPEC.md §3.4). Same function for training and inference."""
+"""Diff compressor. Same function for training and inference."""
 import re
 
 BUDGET_TOKENS = 200  # CPU prefill is ~150 tok/s on the target laptop, so tokens are latency

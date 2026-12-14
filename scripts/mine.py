@@ -1,4 +1,4 @@
-"""Mine commits (SPEC.md §4.1). One repo at a time: clone bare -> mine -> delete clone.
+"""Mine commits. One repo at a time: clone bare -> mine -> delete clone.
 
 usage: python scripts/mine.py OUT_DIR WORK_DIR owner/repo [owner/repo ...]
 Resumable: a repo whose OUT_DIR/<owner>__<repo>.jsonl exists is skipped.
