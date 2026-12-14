@@ -38,7 +38,9 @@ def run(model: str, test: str, n: int, use_grammar: bool, ft: bool = False, out_
         )["choices"][0]["message"]["content"]
         lat.append(time.time() - t0)
         stats["secs"] += lat[-1]
-        got = out.strip().split("\n")[0].strip("`")
+        got = out.strip().split("\n")[0]
+        if len(got) > 1 and got[0] == got[-1] == "`":  # unwrap, but keep backticks inside the subject
+            got = got[1:-1]
         preds.append({"ref": r["completion"].split("\n")[0], "got": got, "secs": round(lat[-1], 2)})
         ref = HEADER.match(r["completion"].split("\n")[0])
         g = HEADER.match(got)
