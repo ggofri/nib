@@ -1,0 +1,11 @@
+/* lab notebook: cool paper, navy ink, one vermilion mark */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,700;1,500&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{
+  --brand:#B93A18; --brand-strong:#942C10; --brand-tint:#F4DED6; --brand-light:#FF9B7D;
+  --canvas:#F3F4F1; --surface:#FFFFFF; --surface-2:#E7E9E4;
+  --ink:#1B2740; --muted:#535D73; --line:#C9CEC6;
+  --night:#111827; --night-ink:#EEF0EA; --night-muted:#A9B2C4;
+  --ok:#2F6B3A; --warn:#8A5A00; --err:#B02020;
+  --font-display:"Fraunces",Georgia,serif; --font-body:"Source Sans 3",system-ui,sans-serif; --font-code:"JetBrains Mono",ui-monospace,monospace;
+  --accent-italic:italic; --radius:4px; --title-weight:700; --kicker-case:uppercase; --slab-depth:0px;
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-motion="on">
+<head>
+<!-- Deck skeleton. No <style> here: everything comes from pitch-kit/. Style = pitch-kit/tokens.css block 1.
+     Arc (PEAK-END): open → build… → ONE peak (40–80 % of the deck) → settle… → end (last). Delete these notes when done. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="deck:summary" content="A 0.5B model for commit messages against Claude Haiku, and why I did not ship it.">
+<title>nib: the case</title>
+<link rel="stylesheet" href="pitch-kit/tokens.css">
+<link rel="stylesheet" href="pitch-kit/kit.css">
+<link rel="stylesheet" href="nib-style.css">
+<script src="pitch-kit/kit.js" defer></script>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="wnum" id="wnum">01</div>
+<div class="mark" aria-hidden="true"><!-- optional brand mark: inline SVG or <img> --></div>
+
+<main class="deck">
+<section class="slide  active" data-tier="open" data-sec="The bill">
+  <div class="body">
+    <div class="hd"><p class="kicker" data-in>A side project</p><h1 data-in>My commit messages cost <em>$10 a month.</em></h1></div>
+    <div class="stage"><div class="col" role="img" aria-label="1,033 commits in 30 days, written by Sonnet"><div class="node" data-in><b>1,033 commits</b><small>in 30 days, 20 repositories</small></div><div class="pipe v on" data-in><i></i></div><div class="node star pulse" data-in><b>Sonnet</b><small>writing every message</small></div></div></div>
+  </div>
+  <details class="src"><summary>Sources</summary><p>Commit count and monthly cost are the author's own figures for the last 30 days.</p></details>
+</section>
+<section class="slide wide" data-tier="build" data-sec="The idea">
+  <div class="body">
+    <div class="hd"><p class="kicker" data-in>A narrow task</p><h2 data-in>So I trained <em>my own model.</em></h2></div>
+    <div class="stage"><div class="row" role="img" aria-label="Public repositories, 60 thousand examples, free GPUs, laptop CPU"><div class="node" data-in><b>63 repos</b><small>real commits</small></div><div class="pipe on" data-in><i style="--k:0"></i></div><div class="node" data-in><b>60,000</b><small>examples</small></div><div class="pipe on" data-in><i style="--k:1"></i></div><div class="node" data-in><b>Kaggle</b><small>free GPUs, 4 runs</small></div><div class="pipe on" data-in><i style="--k:2"></i></div><div class="node star" data-in><b>nib · 0.5B</b><small>laptop CPU, offline</small></div></div></div>
+  </div>
+  <details class="src"><summary>Sources</summary><p>data/v4/train: 59,988 rows from 63 repositories. v1 to v3 used LoRA; v4 is a full fine-tune of Qwen2.5-Coder-0.5B-Instruct.</p></details>
+</section>
+<section class="slide wide" data-tier="build" data-sec="Round one">
+  <div class="body">
+    <div class="hd"><p class="kicker" data-in>Blind read · 23 diffs</p><h2 data-in>First blind read: <em>not close.</em></h2></div>
+    <div class="stage"><div class="row" style="justify-content:center;gap:4rem"><div class="col" style="align-items:center" data-in="pop" data-delay="600"><span class="hero">14</span><p class="cap">of 23 usable · nib v3</p></div><div class="col" style="align-items:center" data-in="pop" data-delay="1400"><span class="hero">23</span><p class="cap">of 23 usable · Haiku</p></div></div></div>
+  </div>
+  <details class="src"><summary>Sources</summary><p>One reader, models shuffled per case.</p></details>
+</section>
+<section class="slide wide" data-tier="build" data-sec="Round three">
+  <div class="body">
+    <div class="hd"><p class="kicker" data-in>After more data and a full fine-tune</p><h2 data-in>Then it <em>almost tied.</em></h2></div>
+    <div class="stage"><div class="row" style="justify-content:center;gap:4rem"><div class="col" style="align-items:center" data-in="pop" data-delay="600"><span class="hero">22</span><p class="cap">of 23 usable · nib v4</p></div><div class="col" style="align-items:center" data-in="pop" data-delay="1400"><span class="hero">23</span><p class="cap">of 23 usable · Haiku</p></div></div><p class="cap" data-in>23 diffs, one reader: a close call, not proof of equality</p></div>
+  </div>
+  <details class="src"><summary>Sources</summary><p>The same v3 messages scored 14 in round 1 and 20 in round 2, so part of the jump is the reader becoming more lenient. Haiku answers were the ones already seen in round 1.</p></details>
+</section>
+<section class="slide wide" data-tier="build" data-sec="The catch">
+  <div class="body">
+    <div class="hd"><p class="kicker" data-in>Repositories never seen</p><h2 data-in>It still misses <em>the scope.</em></h2></div>
+    <div class="stage"><div class="bars" role="img" aria-label="Exact scope on unseen repositories: nib 21.7 percent, Haiku 35.7 percent"><div class="bar" style="--v:0.22" data-in><b>21.7 %</b><i></i><span>nib v4</span></div><div class="bar on" style="--v:0.36" data-in><b>35.7 %</b><i></i><span>Haiku</span></div></div><p class="cap" data-in>commit type: nib 63.2 %, Haiku 57.7 %</p></div>
+  </div>
+  <details class="src"><summary>Sources</summary><p>1,000 commits from five repositories held out of training. Exact match against the author's message, 571 of them with a scope.</p></details>
+</section>
+<section class="slide " data-tier="peak" data-sec="The turn">
+  <div class="body">
+    <div class="hd"><p class="kicker" data-in>While I was training</p><h2 data-in>The big win was <em>in the workflow.</em></h2></div>
+    <div class="stage"><div class="row" style="justify-content:center;gap:4rem"><div class="col" style="align-items:center" data-in="pop" data-delay="900"><span class="hero">$10</span><p class="cap">Sonnet, per month</p></div><div class="col" style="align-items:center" data-in="pop" data-delay="2200"><span class="hero">$1</span><p class="cap">leaner Haiku command, per month</p></div></div></div>
+  </div>
+  <details class="src"><summary>Sources</summary><p>Haiku measured at $0.0005 to $0.0014 per commit with a command with no tools and an empty system prompt: $0.50 to $1.40 for 1,033 commits. Writing quality against Sonnet was not measured.</p></details>
+</section>
+<section class="slide wide" data-tier="settle" data-sec="The decision">
+  <div class="body">
+    <div class="hd"><p class="kicker" data-in>What was left to win</p><h2 data-in>About <em>a dollar a month.</em></h2></div>
+    <div class="stage"><div class="row" style="justify-content:center;gap:3.5rem"><div class="stat" data-in><b class="acc">2.5 s</b><span>median, nib on CPU</span></div><div class="stat" data-in><b>1.1 s</b><span>median, Haiku</span></div></div><p class="cap" data-in>and nib needs upkeep</p></div>
+  </div>
+  <details class="src"><summary>Sources</summary><p>Latency over 1,000 cases; Haiku through claude -p with a short diff.</p></details>
+</section>
+<section class="slide " data-tier="settle" data-sec="The method">
+  <div class="body">
+    <div class="hd"><p class="kicker" data-in>What I would repeat</p><h2 data-in>Optimize first. <em>Train last.</em></h2></div>
+    <div class="stage"><div class="cascade" role="img" aria-label="Five steps: fix the workflow, price it, try an untrained model, train, use it for a week"><div class="node" data-in style="--k:0"><b>1 · fix the workflow</b></div><div class="node" data-in style="--k:1"><b>2 · price what is left</b></div><div class="node" data-in style="--k:2"><b>3 · try an untrained model, blind</b></div><div class="node" data-in style="--k:3"><b>4 · train, with a time cap</b></div><div class="node star" data-in style="--k:4"><b>5 · keep it only if real use agrees</b></div></div></div>
+  </div>
+  <details class="src"><summary>Sources</summary><p>In this project steps 1 and 2 came late, and step 3 was skipped.</p></details>
+</section>
+<section class="slide " data-tier="end" data-sec="Take away">
+  <div class="body">
+    <div class="hd"><h2 data-in>A model that almost tied, <em>and a reason not to ship it.</em></h2></div>
+    <div class="stage"><div class="col" style="align-items:center"><div class="node quiet" data-in data-delay="900"><b>nib</b><small>still useful where code cannot leave the machine</small></div><div class="row wrap" style="justify-content:center" data-in data-delay="1800"><span class="chip on">github.com/bosun-sh/nib</span></div></div></div>
+  </div>
+  
+</section>
+</main>
+
+<div class="hud"><span class="wm"><b>nib: the case</b></span><span><span id="cur">1</span> <span class="tot">/ <span id="tot">2</span></span></span></div>
+<div class="seclabel" id="seclabel"></div>
+<div class="arrows">
+  <button id="motion" aria-label="Pause animations (M)" title="Pause animations (M)">Ⅱ</button>
+  <button id="theme" aria-label="Switch light / dark (T)" title="Light / dark (T)">◐</button>
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <button id="next" aria-label="Next slide">›</button>
+</div>
+</body>
+</html>
